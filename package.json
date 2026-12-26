@@ -1,0 +1,17 @@
+{
+  "name": "orbit",
+  "version": "1.0.0",
+  "description": "operation management dashboard",
+  "main": "index.js",
+  "scripts": {
+    "compile:sass": "node-sass sass/main.scss css/style.css -w"
+  },
+  "author": "Victory",
+  "license": "ISC",
+  "devDependencies": {
+    "node-sass": "^9.0.0"
+  },
+  "dependencies": {
+    "jquery": "^4.0.0"
+  }
+}

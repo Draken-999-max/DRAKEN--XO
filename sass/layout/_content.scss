@@ -1,0 +1,152 @@
+.mid {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.player {
+  &-box {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
+  }
+  font-family: "michroma";
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  background-color: #15131d;
+  padding: 1rem 3rem;
+  border-radius: 4rem;
+  &-first {
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  &--active {
+    background-color: #1d1729;
+    outline: 2px solid #9252f5;
+    & + .player-name {
+      background-color: #9252f5;
+    }
+  }
+  &-name {
+    font-family: "inter";
+    color: white;
+    font-weight: 500;
+    font-size: 1.3rem;
+    width: 50%;
+    padding: 1rem 2rem;
+    border-radius: 1.5rem;
+    border: 2px solid #25232d;
+    background-color: #111116;
+  }
+  &-turn {
+    font-family: "michroma";
+    color: #d8b8ed;
+    margin-top: 2rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+}
+.vs {
+  font-family: "michroma";
+  color: white;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  color: #8d849b;
+}
+.light-dark-mode {
+  background-color: #08070c;
+  display: flex;
+  padding: 0.5rem;
+  border-radius: 50px;
+}
+.icon {
+  height: 2rem;
+  width: 2rem;
+  padding: 0.5rem 0.8rem;
+  box-sizing: content-box;
+  border-radius: 50%;
+  cursor: pointer;
+  color: white;
+  transition: all 0.2s;
+}
+.icon:hover {
+  color: white;
+}
+
+.active {
+  border-radius: 2rem;
+  background-color: #1e1c27;
+  color: white;
+}
+.light-mode-body {
+  .header {
+    background-color: #bcc9a8;
+    .time-time,
+    &-first-text {
+      color: #2a3024;
+    }
+  }
+  .player {
+    background-color: rgba(42, 48, 36, 0.4);
+    &-name {
+      background-color: rgba(42, 48, 36, 0.4);
+      border: 2px solid rgba(42, 48, 36, 0.8);
+    }
+    &-turn {
+      color: #2a3024;
+    }
+    &--active {
+      background-color: #2a3024;
+      outline: 2px solid #858685;
+      & + .player-name {
+        background-color: #2a3024;
+        color: #aab894;
+      }
+      & .symbol-O {
+        background-color: rgb(207, 216, 199);
+        &::before {
+          background-color: #2a3024;
+        }
+      }
+    }
+  }
+  .symbol-O {
+    background-color: #fff;
+    &::before {
+      background-color: #2a3024;
+    }
+  }
+  .container {
+    background-color: #98a985;
+  }
+  .boxes {
+    background-color: #2a3024;
+  }
+  .light-dark-mode {
+    background-color: #98a985;
+  }
+  .icon {
+    color: #2a3024;
+  }
+  .active {
+    background-color: #2a3024;
+    color: white;
+  }
+  .vs {
+    color: #2a3024;
+  }
+}

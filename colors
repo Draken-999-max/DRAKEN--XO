@@ -1,0 +1,26 @@
+| Property | Value |
+|---|---|
+| Background | `#111116` |
+| Height | `80px` |
+| Border bottom | `1px solid #25232D` |
+| Text colour | `#D8D5DF` |
+| Font | Michroma |
+| Font size | `16px` |
+| Letter spacing | `2px` |
+| Timer colour | `#9252F5` |
+| Pause button background | `#171620` |
+| Pause button border | `#292733` |
+| Pause button size | `48px × 48px` |
+| Border radius | `12px` |
+| Element | HEX | RGB |
+|---|---|---|
+| Main background | `#08070C` | 8, 7, 12 |
+| Top navigation | `#111116` | 17, 17, 22 |
+| Board background | `#08070C` | 8, 7, 12 |
+| Board container | `#15131D` | 21, 19, 29 |
+| Secondary surfaces | `#16151D` | 22, 21, 29 |
+| O (purple) | `#C85EFF` | 200, 94, 255 |
+| X (white) | `#F9FFFF` | 249, 255, 255 |
+| Primary text | `#D8B8ED` | 216, 184, 237 |
+| Deep purple | `#422C65` | 66, 44, 101 |
+ 
