@@ -389,7 +389,7 @@ body {
     text-align: center; }
   .room-buttons {
     gap: 1rem;
-    width: 100%;
+    width: 50%;
     padding: 0 2rem; }
   .create-room,
   .join-room {
@@ -459,9 +459,10 @@ body {
     flex-direction: column;
     align-items: stretch;
     gap: 1.2rem;
-    width: 100%;
+    width: 50%;
     padding: 0 2rem;
-    margin: 3rem auto; }
+    margin: 3rem auto;
+    border-radius: 4rem; }
   .create-room,
   .join-room {
     width: 100%;
