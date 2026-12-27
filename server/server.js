@@ -114,3 +114,10 @@ io.on("connection", (socket) => {
 server.listen(3000, () => {
   console.log("LUNA backend running on port 3000");
 });
+socket.on("play-again", (roomId) => {
+  const room = rooms.get(roomId);
+
+  if (!room || !room.players.includes(socket.id)) return;
+
+  io.to(roomId).emit("game-reset");
+});
