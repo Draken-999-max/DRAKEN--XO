@@ -34,7 +34,7 @@ Dark and light themes.
 
 # Screenshots
 
-![Homepage](screenshots/homepage.png)
+![Homepage](homepage.png)
 
 # Getting Started
 
