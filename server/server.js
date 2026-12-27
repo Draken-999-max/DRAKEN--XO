@@ -16,7 +16,6 @@ const io = new Server(server, {
   },
 });
 
-// STORE ROOMS
 const rooms = new Map();
 
 app.get("/", (req, res) => {
@@ -78,17 +77,13 @@ io.on("connection", (socket) => {
 
     socket.emit("room-joined", roomId);
     socket.to(roomId).emit("player-joined");
-
-    console.log(`${socket.id} joined room ${roomId}`);
   });
 
-  // SYNCHRONISE MOVES
+  // MAKE MOVE
   socket.on("make-move", ({ roomId, index, symbol }) => {
     const room = rooms.get(roomId);
 
-    if (!room) return;
-
-    if (!room.players.includes(socket.id)) return;
+    if (!room || !room.players.includes(socket.id)) return;
 
     if (!Number.isInteger(index) || index < 0 || index > 8) return;
 
@@ -96,6 +91,15 @@ io.on("connection", (socket) => {
       index,
       symbol,
     });
+  });
+
+  // PLAY AGAIN
+  socket.on("play-again", (roomId) => {
+    const room = rooms.get(roomId);
+
+    if (!room || !room.players.includes(socket.id)) return;
+
+    io.to(roomId).emit("game-reset");
   });
 
   // DISCONNECT
@@ -113,11 +117,4 @@ io.on("connection", (socket) => {
 
 server.listen(3000, () => {
   console.log("LUNA backend running on port 3000");
-});
-socket.on("play-again", (roomId) => {
-  const room = rooms.get(roomId);
-
-  if (!room || !room.players.includes(socket.id)) return;
-
-  io.to(roomId).emit("game-reset");
 });
