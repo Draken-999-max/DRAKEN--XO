@@ -21,8 +21,8 @@
     border-radius: 50%;
   }
   &-big {
-    width: 8rem;
-    height: 8rem;
+    width: 6rem;
+    height: 6rem;
   }
 }
 .symbol-X {
@@ -47,7 +47,11 @@
     transform: rotate(-45deg);
   }
   &-big {
-    width: 8rem;
-    height: 8rem;
+    width: 6rem;
+    height: 6rem;
+    &::before,
+    &::after {
+      height: 9px;
+    }
   }
 }

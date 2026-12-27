@@ -8,6 +8,52 @@
   </head>
   <body class="body">
     <div class="header">
+      <div class="player-winner hidden">
+        <div class="X">&times;</div>
+        <div class="player-content">
+          <div class="winner-name">O wins</div>
+          <div class="play-again">
+            <svg
+              class="icon-winner"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-rotate-cw preview-icon"
+            >
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
+            Play Again
+          </div>
+          <div class="back">
+            <svg
+              class="icon-winner"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-house preview-icon"
+            >
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+              <path
+                d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              />
+            </svg>
+            Back to board
+          </div>
+        </div>
+      </div>
       <div class="header-first-text">Classic match</div>
       <div class="light-dark-mode">
         <svg
@@ -83,22 +129,39 @@
       <div class="player-turn">Your Turn</div>
       <div class="container">
         <div class="boxes">
-          <div class="symbol-O symbol-O-purple symbol-O-big">&nbsp;</div>
+          <div class="boxes-1">&nbsp;</div>
         </div>
-        <div class="boxes">&nbsp;</div>
         <div class="boxes">
-          <div class="symbol-X symbol-x-white symbol-X-big">&nbsp;</div>
+          <div class="boxes-1">&nbsp;</div>
         </div>
-        <div class="boxes">&nbsp;</div>
-        <div class="boxes">&nbsp;</div>
         <div class="boxes">
-          <div class="symbol-O symbol-O-purple symbol-O-big">&nbsp;</div>
+          <div class="boxes-1">&nbsp;</div>
         </div>
-        <div class="boxes">&nbsp;</div>
-        <div class="boxes">&nbsp;</div>
-        <div class="boxes">&nbsp;</div>
+        <div class="boxes">
+          <div class="boxes-1">&nbsp;</div>
+        </div>
+        <div class="boxes">
+          <div class="boxes-1">&nbsp;</div>
+        </div>
+        <div class="boxes">
+          <div class="boxes-1">&nbsp;</div>
+        </div>
+        <div class="boxes">
+          <div class="boxes-1">&nbsp;</div>
+        </div>
+        <div class="boxes">
+          <div class="boxes-1">&nbsp;</div>
+        </div>
+        <div class="boxes">
+          <div class="boxes-1">&nbsp;</div>
+        </div>
       </div>
     </div>
+    <div class="room-buttons">
+      <button class="create-room">Create Room</button>
+      <button class="join-room">Join Room</button>
+    </div>
   </body>
+  <script src="http://localhost:3000/socket.io/socket.io.js"></script>
   <script src="script.js"></script>
 </html>

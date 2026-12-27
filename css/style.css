@@ -77,7 +77,8 @@ body {
   width: 360px;
   aspect-ratio: 1;
   padding: 1rem;
-  box-sizing: border-box; }
+  box-sizing: border-box;
+  position: relative; }
 
 .boxes {
   background-color: #08070c;
@@ -87,6 +88,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center; }
+  .boxes-1 {
+    width: 100%;
+    height: 100%;
+    border-radius: 1rem; }
   .boxes:hover {
     transform: translateY(-2px) scale(1.03);
     box-shadow: 0 2rem 2rem rgba(0, 0, 0, 0.6); }
@@ -152,6 +157,60 @@ body {
     margin-top: 2rem;
     letter-spacing: 2px;
     font-weight: 600; }
+  .player-content {
+    margin-top: 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; }
+  .player-winner {
+    color: black;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    background-color: #111116;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 1rem rgba(146, 82, 245, 0.7);
+    min-width: 60%;
+    min-height: 40%; }
+
+.X {
+  position: absolute;
+  left: 93%;
+  color: #9252f5;
+  font-size: 3rem;
+  cursor: pointer; }
+
+.winner-name {
+  letter-spacing: 1rem;
+  color: white;
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 4rem; }
+
+.play-again {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(to right, #aa84e4, #9252f5);
+  padding: 0.4rem 4.5rem;
+  border-radius: 2rem;
+  color: white;
+  margin-bottom: 1rem;
+  transition: all 0.2s; }
+  .play-again:hover {
+    transform: scale(1.04); }
+
+.icon-winner {
+  height: 2rem;
+  width: 2rem;
+  padding: 0.5rem 0.8rem;
+  box-sizing: content-box;
+  border-radius: 50%;
+  cursor: pointer;
+  color: white;
+  transition: all 0.2s; }
 
 .vs {
   font-family: "michroma";
@@ -167,6 +226,17 @@ body {
   padding: 0.5rem;
   border-radius: 50px; }
 
+.back {
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 3rem;
+  border: 1px solid #9252f5;
+  border-radius: 2rem;
+  color: white;
+  transition: all 0.2s; }
+  .back:hover {
+    transform: scale(1.04); }
+
 .icon {
   height: 2rem;
   width: 2rem;
@@ -180,6 +250,9 @@ body {
 .icon:hover {
   color: white; }
 
+.hidden {
+  display: none; }
+
 .active {
   border-radius: 2rem;
   background-color: #1e1c27;
@@ -189,6 +262,21 @@ body {
   background-color: #bcc9a8; }
   .light-mode-body .header .time-time, .light-mode-body .header-first-text {
     color: #2a3024; }
+
+.light-mode-body .player-winner {
+  background-color: #2a3024; }
+
+.light-mode-body .back {
+  border: 1px solid #858685; }
+
+.light-mode-body .icon {
+  color: white; }
+
+.light-mode-body .play-again {
+  background: #858685; }
+
+.light-mode-body .X {
+  color: #858685; }
 
 .light-mode-body .player {
   background-color: rgba(42, 48, 36, 0.4); }
@@ -213,6 +301,22 @@ body {
   .light-mode-body .symbol-O::before {
     background-color: #2a3024; }
 
+.light-mode-body .create-room {
+  background: #2a3024;
+  color: #dcece0;
+  border-color: #2a3024; }
+  .light-mode-body .create-room:hover {
+    background: transparent;
+    color: #2a3024; }
+
+.light-mode-body .join-room {
+  background: transparent;
+  color: #2a3024;
+  border-color: #2a3024; }
+  .light-mode-body .join-room:hover {
+    background: #2a3024;
+    color: #dcece0; }
+
 .light-mode-body .container {
   background-color: #98a985; }
 
@@ -231,6 +335,166 @@ body {
 
 .light-mode-body .vs {
   color: #2a3024; }
+
+.create-room,
+.join-room {
+  padding: 0.9rem 1.8rem;
+  border: 1px solid #c85eff;
+  border-radius: 0.8rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease; }
+
+.create-room {
+  background: #c85eff;
+  color: #08070c;
+  font-family: "inter"; }
+  .create-room:hover {
+    background: transparent;
+    color: #c85eff; }
+
+.join-room {
+  background: transparent;
+  color: #c85eff;
+  font-family: "inter"; }
+  .join-room:hover {
+    background: #c85eff;
+    color: #08070c; }
+
+.room-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 2rem auto; }
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 1.5rem;
+    gap: 1rem; }
+  .mid {
+    gap: 2rem; }
+  .container {
+    width: 85vw;
+    max-width: 360px;
+    gap: 0.8rem;
+    padding: 0.8rem; }
+  .player {
+    padding: 1rem 2rem; }
+  .player-name {
+    width: auto;
+    min-width: 9rem;
+    text-align: center; }
+  .room-buttons {
+    gap: 1rem;
+    width: 100%;
+    padding: 0 2rem; }
+  .create-room,
+  .join-room {
+    flex: 1;
+    max-width: 18rem;
+    padding: 1.2rem 1rem;
+    font-size: 1.3rem; }
+  .symbol-O-big,
+  .symbol-X-big {
+    width: 5rem;
+    height: 5rem; } }
+
+@media (max-width: 480px) {
+  html {
+    font-size: 55%; }
+  .header {
+    height: 5.5rem;
+    padding: 0 1.5rem;
+    margin-bottom: 4rem; }
+  .header-first-text {
+    font-size: 1.1rem;
+    letter-spacing: 0.5px; }
+  .time-time {
+    font-size: 1.2rem; }
+  .light-dark-mode {
+    padding: 0.3rem; }
+  .icon {
+    width: 1.7rem;
+    height: 1.7rem; }
+  .mid {
+    gap: 1.5rem;
+    width: 100%;
+    justify-content: center; }
+  .player {
+    padding: 1rem 1.3rem;
+    border-radius: 2rem; }
+  .player-first {
+    gap: 0.7rem; }
+  .player-box {
+    gap: 1.2rem; }
+  .player-name {
+    font-size: 1.2rem;
+    padding: 0.8rem 1.5rem; }
+  .vs {
+    font-size: 1.2rem; }
+  .player-turn {
+    font-size: 1.1rem;
+    margin-top: 2.5rem; }
+  .container {
+    width: 88vw;
+    max-width: 36rem;
+    margin-top: 3rem;
+    gap: 0.7rem;
+    padding: 0.7rem;
+    border-radius: 1.2rem; }
+  .boxes {
+    border-radius: 0.8rem; }
+  .symbol-O-big,
+  .symbol-X-big {
+    width: 4.5rem;
+    height: 4.5rem; }
+  .symbol-X-big::before,
+  .symbol-X-big::after {
+    height: 6px; }
+  .room-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.2rem;
+    width: 100%;
+    padding: 0 2rem;
+    margin: 3rem auto; }
+  .create-room,
+  .join-room {
+    width: 100%;
+    max-width: none;
+    flex: none;
+    padding: 1.4rem;
+    font-size: 1.4rem;
+    border-radius: 1rem; }
+  .player-winner {
+    width: 85%;
+    min-width: unset;
+    min-height: 35%; }
+  .winner-name {
+    font-size: 2.3rem;
+    letter-spacing: 0.4rem;
+    text-align: center; }
+  .play-again,
+  .back {
+    padding: 1rem 2rem;
+    font-size: 1.2rem; } }
+
+@media (max-width: 350px) {
+  .mid {
+    gap: 0.8rem; }
+  .player {
+    padding: 0.8rem; }
+  .player-name {
+    min-width: 7rem; }
+  .container {
+    width: 92vw;
+    max-width: none; }
+  .room-buttons {
+    padding: 0 1.5rem; } }
 
 .symbol-O {
   width: 2rem;
@@ -252,8 +516,8 @@ body {
     transform: translate(-50%, -50%);
     border-radius: 50%; }
   .symbol-O-big {
-    width: 8rem;
-    height: 8rem; }
+    width: 6rem;
+    height: 6rem; }
 
 .symbol-X {
   width: 2rem;
@@ -273,5 +537,7 @@ body {
   .symbol-X::after {
     transform: rotate(-45deg); }
   .symbol-X-big {
-    width: 8rem;
-    height: 8rem; }
+    width: 6rem;
+    height: 6rem; }
+    .symbol-X-big::before, .symbol-X-big::after {
+      height: 9px; }
