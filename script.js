@@ -13,20 +13,28 @@ let mySymbol = null;
 createRoomBtn.addEventListener("click", () => {
   socket.emit("create-room");
 });
+
 socket.on("room-error", (message) => {
   alert(message);
 });
+
 socket.on("room-created", (id) => {
   roomId = id;
   mySymbol = "O";
+  currentPlayer = 0;
+
+  updateTurnText();
 
   console.log("Room ID:", roomId);
   alert(`Your room ID: ${roomId}`);
 });
 
 joinRoomBtn.addEventListener("click", () => {
-  const roomId = prompt("Enter room ID:");
-  if (roomId) socket.emit("join-room", roomId.trim().toUpperCase());
+  const enteredRoomId = prompt("Enter room ID:");
+
+  if (enteredRoomId) {
+    socket.emit("join-room", enteredRoomId.trim().toUpperCase());
+  }
 });
 
 socket.on("room-joined", (id) => {
@@ -34,6 +42,8 @@ socket.on("room-joined", (id) => {
   mySymbol = "X";
 
   currentPlayer = 0;
+
+  updateTurnText();
 
   console.log("Joined room:", roomId);
 });
@@ -45,19 +55,35 @@ socket.on("player-joined", () => {
 const darkMode = document.querySelector(".dark-mode");
 const lightMode = document.querySelector(".light-mode");
 const time = document.querySelector(".time");
+
 const player1 = document.querySelector(".player-0");
 const player2 = document.querySelector(".player-1");
+
+const playerTurn = document.querySelector(".player-turn");
 const box = document.querySelectorAll(".boxes-1");
+
 const winner = document.querySelector(".player-winner");
 const winnerName = document.querySelector(".winner-name");
 
 let currentPlayer = 0;
 let gameOver = false;
 
+const updateTurnText = function () {
+  if (!mySymbol) return;
+
+  const currentSymbol = currentPlayer === 0 ? "O" : "X";
+
+  playerTurn.textContent =
+    currentSymbol === mySymbol ? "Your Turn" : "Opponent's Turn";
+};
+
 const switchPlayer = function () {
   currentPlayer = currentPlayer === 0 ? 1 : 0;
+
   player1.classList.toggle("player--active");
   player2.classList.toggle("player--active");
+
+  updateTurnText();
 };
 
 const checkWinner = function () {
