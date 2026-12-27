@@ -255,3 +255,38 @@ darkMode.addEventListener("click", function () {
 lightMode.addEventListener("click", function () {
   setLightMode(true);
 });
+
+const playAgainBtn = document.querySelector(".play-again");
+
+const resetGame = function () {
+  box.forEach((cell) => {
+    cell.classList.remove(
+      "symbol",
+      "symbol-O",
+      "symbol-X",
+      "symbol-O-purple",
+      "symbol-O-big",
+      "symbol-X-big",
+    );
+  });
+
+  currentPlayer = 0;
+  gameOver = false;
+
+  player1.classList.add("player--active");
+  player2.classList.remove("player--active");
+
+  winner.classList.add("hidden");
+
+  updateTurnText();
+};
+
+playAgainBtn.addEventListener("click", () => {
+  if (!roomId) return;
+
+  socket.emit("play-again", roomId);
+});
+
+socket.on("game-reset", () => {
+  resetGame();
+});
