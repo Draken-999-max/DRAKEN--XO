@@ -47,7 +47,12 @@ socket.on("room-joined", (id) => {
 
   console.log("Joined room:", roomId);
 });
+socket.on("game-winner", (symbol) => {
+  gameOver = true;
 
+  winner.classList.remove("hidden");
+  winnerName.textContent = `${symbol} wins`;
+});
 socket.on("player-joined", () => {
   console.log("Another player joined!");
 });
@@ -55,7 +60,9 @@ socket.on("player-joined", () => {
 const darkMode = document.querySelector(".dark-mode");
 const lightMode = document.querySelector(".light-mode");
 const time = document.querySelector(".time");
-
+let draws = Number(localStorage.getItem("draws")) || 0;
+const scoreO = document.querySelector(".player-score-0");
+const scoreX = document.querySelector(".player-score-1");
 const player1 = document.querySelector(".player-0");
 const player2 = document.querySelector(".player-1");
 
@@ -76,6 +83,27 @@ const updateTurnText = function () {
   playerTurn.textContent =
     currentSymbol === mySymbol ? "Your Turn" : "Opponent's Turn";
 };
+
+// SCORES
+const scores = {
+  O: 0,
+  X: 0,
+};
+
+const updateScores = function () {
+  scoreO.textContent = scores.O;
+  scoreX.textContent = scores.X;
+};
+
+// RECEIVE SCORES FROM SERVER
+socket.on("score-update", (updatedScores) => {
+  scores.O = updatedScores.O;
+  scores.X = updatedScores.X;
+
+  updateScores();
+});
+
+updateScores();
 
 const switchPlayer = function () {
   currentPlayer = currentPlayer === 0 ? 1 : 0;
@@ -115,6 +143,7 @@ const checkWinner = function () {
   ) {
     console.log("O wins");
     gameOver = true;
+
     winner.classList.remove("hidden");
     winnerName.textContent = "O wins";
   } else if (
@@ -145,6 +174,7 @@ const checkWinner = function () {
   ) {
     console.log("X wins");
     gameOver = true;
+
     winner.classList.remove("hidden");
     winnerName.textContent = "X wins";
   }
@@ -160,6 +190,9 @@ const checkWinner = function () {
     gameOver = true;
     winner.classList.remove("hidden");
     winnerName.textContent = "It's a draw!";
+    draws++;
+
+    localStorage.setItem("draws", draws);
   }
 };
 
